@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanonVault Games</title>
+<meta name="description" content="Strategy games made by CanonVault: Sealed Orders and Nine Grounds. Free to play in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121813;--panel:#1b241d;--line:#33433a;--ink:#ece9df;--mute:#a7b0a3;--seal:#c23b2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{padding:56px 0 30px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+h1{font:400 clamp(40px,7vw,64px)/1.02 'IM Fell English SC',Georgia,serif;margin:0}
+h1 .seal{display:inline-grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--seal);color:#fff;font-size:.55em;vertical-align:.18em;margin-right:.25em;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--seal)}
+header p{margin:0;max-width:440px;color:var(--mute)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;padding-bottom:40px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s,border-color .15s}
+.game:hover,.game:focus-visible{transform:translateY(-3px);border-color:#5b7263}
+.game:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.game img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{font:400 34px/1.05 'IM Fell English SC',Georgia,serif;margin:0}
+h2 small{font:600 15px Barlow,sans-serif;color:var(--mute);margin-left:8px}
+.body p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.play{margin-top:auto;align-self:flex-start;background:var(--seal);color:#fff;font-weight:700;border-radius:6px;padding:10px 18px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="seal">C</span>CanonVault Games</h1>
+    <p>Strategy games where the plan is everything. Give your orders, then see whether they hold. Free, in your browser, nothing to install.</p>
+  </header>
+  <main class="games" id="list"></main>
+  <footer>Made by CanonVault. Each game saves to your own browser.</footer>
+</div>
+<script>
+{
+const GAMES=[
+  {href:'/sealed-orders/',img:'img/sealed-orders.jpg',name:'Sealed Orders',tag:'Prototype',
+   text:'Two armies meet across a river. Draw each unit’s march and choose its stance, seal your orders, then you can only watch the battle play out.',
+   tags:['Battle planning','Infantry, cavalry, archers','vs. computer']},
+  {href:'/nine-grounds/',img:'img/nine-grounds.jpg',name:'Nine Grounds',tag:'九地',
+   text:'Art of War meets Risk in the Seven Warring States. Every hex is one of Sun Tzu’s nine grounds. Orders are simultaneous, and there are no dice.',
+   tags:['Grand strategy','Hot seat or vs. computer','Three modes']}];
+document.getElementById('list').innerHTML=GAMES.map(g=>`<a class="game" href="${g.href}">
+  <img src="${g.img}" alt="${g.name}" loading="lazy">
+  <div class="body"><h2>${g.name}<small>${g.tag}</small></h2><p>${g.text}</p>
+  <ul class="tags">${g.tags.map(t=>`<li>${t}</li>`).join('')}</ul><span class="play">Play ${g.name}</span></div></a>`).join('');
+}
+</script>
+</body>
+</html>
